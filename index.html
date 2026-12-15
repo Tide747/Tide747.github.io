@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peter Wu â€” Mechanical &amp; Materials Engineering</title>
+<html lang="en" data-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peter Wu — Mechanical &amp; Materials Engineering</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     @font-face {
       font-family: "MatrixType";
@@ -863,9 +862,9 @@
       <nav class="nav">
         <button class="nav-link active" id="nav-portfolio" onclick="switchView('portfolio')">work</button>
         <button class="nav-link" id="nav-resume" onclick="switchView('resume')">cv</button>
-        <button class="nav-link" id="nav-studio" onclick="openStudio()">studio</button>
-        <button class="nav-link nav-cmd" onclick="openCommandPalette()" title="Command palette">cmd <span class="kbd shortcut-key">âŒ˜K</span></button>
-        <button class="nav-link" onclick="toggleTheme()" id="theme-btn" aria-label="Switch to light theme" title="Switch to light theme"></button>
+        <button class="nav-link hidden" id="nav-studio" onclick="openStudio()">studio</button>
+        <button class="nav-link nav-cmd" onclick="openCommandPalette()" title="Command palette">cmd <span class="kbd shortcut-key">Ctrl K</span></button>
+        <button class="nav-link" onclick="toggleTheme()" id="theme-btn" aria-label="Switch to light theme" title="Switch to light theme"><svg class="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="3"></circle><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6L13 13M3 13l1.4-1.4M11.6 4.4L13 3"></path></svg></button>
       </nav>
     </div>
   </header>
@@ -873,21 +872,27 @@
   <!-- PUBLIC PORTFOLIO -->
   <main id="portfolio-view">
     <section class="hero">
-    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true" width="1399" height="829" style="width: 1399px; height: 828.922px;"></canvas>
       <div class="container">
         <div class="status-line">
           <span class="pulse-dot"></span>
-          <span id="hero-status"></span>
+          <span id="hero-status">v2027.1 · Queen's Mechanical &amp; Materials Engineering · Vancouver / Kingston</span>
         </div>
 
         <h1 class="hero-title" id="hero-headline">
-          Mechanical systems, built &amp; validated.<span class="cursor"></span>
+          Mechanical systems, built &amp; validated<span class="matrix-dot" style="--dot-duration: 1.05s; --dot-delay: 0s;">.</span><span class="cursor"></span>
         </h1>
-        <p class="hero-sub" id="hero-bio"></p>
+        <p class="hero-sub" id="hero-bio">5th-year Mechanical &amp; Materials Engineering student at Queen's University (Smith School of Engineering). I build physical hardware, model thermal-fluid systems, and coordinate MEP design on $1B+ infrastructure.</p>
 
         <div class="hero-bar">
-          <div class="hero-cta" id="hero-actions"></div>
-          <div class="mono" style="font-size:0.75rem;color:var(--text-muted);" id="hero-contact-inline"></div>
+          <div class="hero-cta" id="hero-actions">
+        <a class="btn btn-primary" href="mailto:21zw84@queensu.ca">email me</a>
+        <a class="btn btn-quiet" href="https://www.linkedin.com/in/pw8734/" target="_blank" rel="noopener">linkedin ↗</a>
+        <a class="btn btn-quiet" href="https://drive.google.com/file/d/1l1FrsbFz8p9uLV9YINJxnC1cm_3OPaQp/view?usp=sharing" target="_blank" rel="noopener">resume.pdf ↗</a>
+        <a class="btn btn-quiet" href="https://github.com/Tide747" target="_blank" rel="noopener">github ↗</a>
+        <button class="btn btn-quiet" onclick="switchView('resume')">cv &amp; 40 courses</button>
+      </div>
+          <div class="mono" style="font-size:0.75rem;color:var(--text-muted);" id="hero-contact-inline">21zw84@queensu.ca · 778-979-0885</div>
         </div>
 
         <!-- Interactive CLI -->
@@ -907,16 +912,58 @@
           <div class="tui-titlebar">
             <div style="display:flex;align-items:center;gap:0.65rem;">
               <div class="tui-dots"><span></span><span></span><span></span></div>
-              <span>pw â€” ~/engineering-showcase â€” 120Ã—38</span>
+              <span>pw — ~/engineering-showcase — 120×38</span>
             </div>
-            <span class="tui-hint">â†‘/â†“ to browse Â· enter to open</span>
+            <span class="tui-hint">↑/↓ to browse · enter to open</span>
           </div>
           <div class="tui-body" id="tui-body">
             <div class="tui-sidebar">
               <div class="tui-side-head">indexed builds (top 5)</div>
-              <div id="tui-list"></div>
+              <div id="tui-list">
+        <button class="row-btn tui-item active" onclick="tuiIdx=0;renderTuiPane();">
+          <span>01 broadway-subway</span>
+          <span style="color:var(--text-dim);">EXP-01</span>
+        </button>
+      
+        <button class="row-btn tui-item " onclick="tuiIdx=1;renderTuiPane();">
+          <span>02 cancer-hospital</span>
+          <span style="color:var(--text-dim);">EXP-02</span>
+        </button>
+      
+        <button class="row-btn tui-item " onclick="tuiIdx=2;renderTuiPane();">
+          <span>03 mech-461-hip-fan</span>
+          <span style="color:var(--text-dim);">MECH-461</span>
+        </button>
+      
+        <button class="row-btn tui-item " onclick="tuiIdx=3;renderTuiPane();">
+          <span>04 biomimic-hand</span>
+          <span style="color:var(--text-dim);">PRJ-01</span>
+        </button>
+      
+        <button class="row-btn tui-item " onclick="tuiIdx=4;renderTuiPane();">
+          <span>05 mech-323-gearbox</span>
+          <span style="color:var(--text-dim);">MECH-323</span>
+        </button>
+      </div>
             </div>
-            <div class="tui-main" id="tui-pane"></div>
+            <div class="tui-main" id="tui-pane">
+        <div class="tui-readout-enter">
+          <div class="mono" style="font-size:0.72rem;color:var(--accent);margin-bottom:0.35rem;">
+            EXP-01 // PROFESSIONAL EXPERIENCE // 2025–2026
+          </div>
+          <h3 style="margin:0 0 0.55rem;font-size:1.3rem;letter-spacing:-0.02em;">Broadway Subway Project — Station MEP</h3>
+          <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.9rem;">Design-Build MEP coordination across six new Millennium Line SkyTrain stations and cross-passages.</p>
+          <div class="tui-diagram">
+            <div class="mono" style="font-size:0.74rem;color:var(--text-muted);line-height:1.7;">
+              <div><span style="color:var(--text);">STACK:</span> CAD · Mechanical Design · Planning · Project Management</div>            </div>
+            
+          </div>
+        </div>
+        <div class="tui-footer">
+          <span class="tui-hint">[enter] open full case study</span>
+          <button class="btn btn-sm btn-accent" onclick="openDrawer('broadway-subway')">open case study →</button>
+        </div>
+      </div>
           </div>
         </div>
       </div>
@@ -930,9 +977,89 @@
             <div class="section-kicker">01 / index</div>
             <h2 class="section-title">Projects &amp; Field Engineering</h2>
           </div>
-          <div class="tab-row" id="project-filters"></div>
+          <div class="tab-row" id="project-filters"><button class="tab-btn active" onclick="activeFilter='All';renderPublic();">all</button><button class="tab-btn " onclick="activeFilter='Professional experience';renderPublic();">professional experience</button><button class="tab-btn " onclick="activeFilter='School project';renderPublic();">school project</button><button class="tab-btn " onclick="activeFilter='Personal Project';renderPublic();">personal project</button></div>
         </div>
-        <div class="ledger" id="projects-ledger"></div>
+        <div class="ledger" id="projects-ledger">
+        <button class="row-btn ledger-row" onclick="openDrawer('broadway-subway')">
+          <span class="ledger-code">EXP-01</span>
+          <span class="ledger-title">Broadway Subway Project — Station MEP</span>
+          <span class="ledger-sum">Design-Build MEP coordination across six new Millennium Line SkyTrain stations and cross-passages.</span>
+          <span class="ledger-type">Professional experience</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('cancer-hospital')">
+          <span class="ledger-code">EXP-02</span>
+          <span class="ledger-title">Hamdan Bin Rashid Cancer Hospital</span>
+          <span class="ledger-sum">Sanitary piping design and ASHRAE/UPC space classification for a $1B fast-track Dubai hospital at Stantec.</span>
+          <span class="ledger-type">Professional experience</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('mech-461-hip-fan')">
+          <span class="ledger-code">MECH-461</span>
+          <span class="ledger-title">Hip Fan Pack — Lead Apron Microclimate</span>
+          <span class="ledger-sum">Forced convective cooling model &amp; benchtop validation rig for surgical radiation-protective lead aprons.</span>
+          <span class="ledger-type">School project</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('biomimic-hand')">
+          <span class="ledger-code">PRJ-01</span>
+          <span class="ledger-title">Biomimic Prosthetic Hand</span>
+          <span class="ledger-sum">Low-cost tendon-actuated robotic hand evolving from 1-piece 95A TPU flexures to a jointed PLA/TPU design.</span>
+          <span class="ledger-type">Personal Project</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('mech-323-gearbox')">
+          <span class="ledger-code">MECH-323</span>
+          <span class="ledger-title">Two-Speed Shifting Competition Gearbox</span>
+          <span class="ledger-sum">3D-printable two-speed spur gearbox balancing hill-climb torque and flat speed with full shaft fatigue sizing.</span>
+          <span class="ledger-type">School project</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('esp-now-controller')">
+          <span class="ledger-code">PRJ-02</span>
+          <span class="ledger-title">ESP-NOW Wireless RC Controller</span>
+          <span class="ledger-sum">Low-latency (&lt;100 ms, ≥30 m) MicroPython RC link using ESP32-C3, ESP32-WROOM, and OLED speed telemetry.</span>
+          <span class="ledger-type">Personal Project</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('apsc-200-matrix')">
+          <span class="ledger-code">APSC-200</span>
+          <span class="ledger-title">Compliant Cushioning Matrix (Saddle)</span>
+          <span class="ledger-sum">Weighted concept selection, SolidWorks FEA, and physical rebound testing of 3D-printed lattice pads.</span>
+          <span class="ledger-type">School project</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('hiby-magsafe')">
+          <span class="ledger-code">PRJ-03</span>
+          <span class="ledger-title">HIBY W4 MagSafe DAC Case</span>
+          <span class="ledger-sum">Caliper-measured 3D-printed MagSafe enclosure replacing pricey N52 arcs with a circular N25 magnet array.</span>
+          <span class="ledger-type">Personal Project</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('mech-444-train')">
+          <span class="ledger-code">MECH-444</span>
+          <span class="ledger-title">CFD of Varying Train Nose Angles</span>
+          <span class="ledger-sum">Aerodynamic drag and stagnation pressure study across varying high-speed train nose geometries.</span>
+          <span class="ledger-type">School project</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      
+        <button class="row-btn ledger-row" onclick="openDrawer('graphene-project')">
+          <span class="ledger-code">PRJ-04</span>
+          <span class="ledger-title">Graphene — Agentic Engineering</span>
+          <span class="ledger-sum">Personal R&amp;D project applying agentic engineering workflows, structured evaluation, and testing.</span>
+          <span class="ledger-type">Personal Project</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
       </div>
     </section>
 
@@ -946,15 +1073,137 @@
           </div>
         </div>
         <div class="split-grid">
-          <div class="exp-col" id="experience-list"></div>
+          <div class="exp-col" id="experience-list">
+        <div class="exp-row">
+          <div class="exp-top">
+            <strong>Mechanical Engineering Intern (MEP Coordinator)</strong>
+            <div class="mono" style="font-size:0.78rem;color:var(--accent);">Broadway Subway Project Corporation / ACCIONA · Vancouver, BC</div>
+            <div class="mono" style="font-size:0.74rem;color:var(--text-muted);">May 2025 – Sept 2026</div>
+          </div>
+          <ul class="exp-bullets"><li>Managed MEP subcontractor coordination across six Millennium Line SkyTrain stations and tunnel cross-passages.</li><li>Audited IFC drawings and resolved critical floating-slab conduit congestion via life-safety triage and IFC redlines.</li></ul>
+        </div>
+      
+        <div class="exp-row">
+          <div class="exp-top">
+            <strong>Volunteer Supervisor</strong>
+            <div class="mono" style="font-size:0.78rem;color:var(--accent);">Dunin-Deshpande Innovation Centre, Queen's University · Kingston, ON</div>
+            <div class="mono" style="font-size:0.74rem;color:var(--text-muted);">Sep 2023 – Apr 2025</div>
+          </div>
+          <ul class="exp-bullets"><li>Coordinated volunteers, stakeholder communication, and milestone tracking across student venture teams.</li></ul>
+        </div>
+      
+        <div class="exp-row">
+          <div class="exp-top">
+            <strong>Mechanical Engineering Intern</strong>
+            <div class="mono" style="font-size:0.78rem;color:var(--accent);">Stantec · Vancouver, BC</div>
+            <div class="mono" style="font-size:0.74rem;color:var(--text-muted);">May 2024 – Aug 2024</div>
+          </div>
+          <ul class="exp-bullets"><li>Designed sanitary, chemical, radioactive decay, and grease waste piping for the $1B Hamdan Bin Rashid Cancer Hospital (Dubai).</li><li>Automated Revit-to-Excel fixture unit tracking with Ideate BIMlink, classified ASHRAE 62.1/170 spaces, and supported VGH renovations.</li></ul>
+        </div>
+      
+        <div class="exp-row">
+          <div class="exp-top">
+            <strong>Warehouse Technician</strong>
+            <div class="mono" style="font-size:0.78rem;color:var(--accent);">Siaron Medical Ltd. · Vancouver, BC</div>
+            <div class="mono" style="font-size:0.74rem;color:var(--text-muted);">Jun 2023 – Aug 2023</div>
+          </div>
+          <ul class="exp-bullets"><li>Dismantled CT systems and mobile ultrasound units (Siemens, GE, Toshiba) to salvage and inventory vendable components.</li></ul>
+        </div>
+      
+        <div class="exp-row">
+          <div class="exp-top">
+            <strong>General Member</strong>
+            <div class="mono" style="font-size:0.78rem;color:var(--accent);">Queen's Biomedical Innovation Team · Kingston, ON</div>
+            <div class="mono" style="font-size:0.74rem;color:var(--text-muted);">Oct 2022 – May 2023</div>
+          </div>
+          <ul class="exp-bullets"><li>Modeled trail helmet enclosures in Fusion 360 and researched functional textiles for 3D-printed prototypes.</li></ul>
+        </div>
+      
+        <div class="exp-row">
+          <div class="exp-top">
+            <strong>Volunteer</strong>
+            <div class="mono" style="font-size:0.78rem;color:var(--accent);">Free Geek Vancouver · Vancouver, BC</div>
+            <div class="mono" style="font-size:0.74rem;color:var(--text-muted);">Aug 2016 – Sep 2020</div>
+          </div>
+          <ul class="exp-bullets"><li>Electronics reuse, hardware disassembly, diagnostics, and community recycling.</li></ul>
+        </div>
+      </div>
           <div class="map-col">
             <div class="mono" style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">
               workplace // static map
             </div>
             <div class="work-map">
-              <svg id="workplace-map" viewBox="0 0 380 240" role="img" aria-label="Map of workplace locations"></svg>
+              <svg id="workplace-map" viewBox="0 0 380 240" role="img" aria-label="Map of workplace locations">
+        <defs>
+          <pattern id="work-map-grid" width="19" height="19" patternUnits="userSpaceOnUse">
+            <path d="M 19 0 L 0 0 0 19" fill="none" stroke="var(--border)" stroke-width="0.55"></path>
+          </pattern>
+        </defs>
+        <rect width="380" height="240" fill="var(--bg)"></rect>
+        <rect width="380" height="240" fill="url(#work-map-grid)"></rect>
+        
+          <rect x="12.0" y="30" width="173.0" height="182" fill="none" stroke="var(--border-strong)" stroke-width="0.8"></rect>
+          <text x="20.0" y="43" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8">VANCOUVER</text>
+          <line x1="87.1" y1="96.3" x2="88.3" y2="56.0" stroke="var(--accent)" stroke-opacity="0.72" stroke-width="1.25" stroke-dasharray="4 4"></line><line x1="88.3" y1="56.0" x2="109.9" y2="186.0" stroke="var(--accent)" stroke-opacity="0.72" stroke-width="1.25" stroke-dasharray="4 4"></line>
+            <g class="map-point">
+              <circle cx="87.1" cy="96.3" r="7" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"></circle>
+              <circle cx="87.1" cy="96.3" r="11" fill="none" stroke="var(--accent)" stroke-opacity="0.45"></circle>
+              <text x="101.1" y="99.3" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8">01</text>
+            </g>
+            <g class="map-point">
+              <circle cx="88.3" cy="56.0" r="4.5" fill="var(--text)" stroke="var(--bg)" stroke-width="2"></circle>
+              
+              <text x="102.3" y="59.0" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8">02</text>
+            </g>
+            <g class="map-point">
+              <circle cx="109.9" cy="186.0" r="4.5" fill="var(--text)" stroke="var(--bg)" stroke-width="2"></circle>
+              
+              <text x="123.9" y="189.0" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8">03</text>
+            </g>
+          <rect x="195.0" y="30" width="173.0" height="182" fill="none" stroke="var(--border-strong)" stroke-width="0.8"></rect>
+          <text x="203.0" y="43" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8">KINGSTON</text>
+          
+            <g class="map-point">
+              <circle cx="281.5" cy="121.0" r="4.5" fill="var(--text)" stroke="var(--bg)" stroke-width="2"></circle>
+              
+              <text x="295.5" y="124.0" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="8">04</text>
+            </g>
+        <text x="12" y="228" fill="var(--text-dim)" font-family="JetBrains Mono, monospace" font-size="7.5">4 SITES // 2 CITIES // NOT TO SCALE BETWEEN PANELS</text>
+      </svg>
             </div>
-            <div id="workplace-list" style="display:flex;flex-direction:column;gap:0.45rem;"></div>
+            <div id="workplace-list" style="display:flex;flex-direction:column;gap:0.45rem;">
+        <button class="site-row active" onclick="activeSiteIdx=0;renderWorkMap();document.querySelectorAll('.site-row').forEach((row,rowIdx)=&gt;row.classList.toggle('active',rowIdx===0));" style="width:100%;text-align:left;color:inherit;background:transparent;">
+          <div style="display:flex;justify-content:space-between;gap:0.75rem;">
+            <div style="font-weight:600;">Broadway Subway Project (ACCIONA)</div>
+            <div class="mono" style="font-size:0.68rem;color:var(--text-muted);">01</div>
+          </div>
+          <div class="mono" style="font-size:0.72rem;color:var(--text-muted);">2498 Cambie St, Vancouver, BC V5Z</div>
+        </button>
+      
+        <button class="site-row " onclick="activeSiteIdx=1;renderWorkMap();document.querySelectorAll('.site-row').forEach((row,rowIdx)=&gt;row.classList.toggle('active',rowIdx===1));" style="width:100%;text-align:left;color:inherit;background:transparent;">
+          <div style="display:flex;justify-content:space-between;gap:0.75rem;">
+            <div style="font-weight:600;">Stantec Vancouver</div>
+            <div class="mono" style="font-size:0.68rem;color:var(--text-muted);">02</div>
+          </div>
+          <div class="mono" style="font-size:0.72rem;color:var(--text-muted);">1100-111 Dunsmuir St, Vancouver, BC V6B 6A3</div>
+        </button>
+      
+        <button class="site-row " onclick="activeSiteIdx=2;renderWorkMap();document.querySelectorAll('.site-row').forEach((row,rowIdx)=&gt;row.classList.toggle('active',rowIdx===2));" style="width:100%;text-align:left;color:inherit;background:transparent;">
+          <div style="display:flex;justify-content:space-between;gap:0.75rem;">
+            <div style="font-weight:600;">Siaron Medical Ltd.</div>
+            <div class="mono" style="font-size:0.68rem;color:var(--text-muted);">03</div>
+          </div>
+          <div class="mono" style="font-size:0.72rem;color:var(--text-muted);">8392 Prince Edward St, Vancouver, BC V5X 3R9</div>
+        </button>
+      
+        <button class="site-row " onclick="activeSiteIdx=3;renderWorkMap();document.querySelectorAll('.site-row').forEach((row,rowIdx)=&gt;row.classList.toggle('active',rowIdx===3));" style="width:100%;text-align:left;color:inherit;background:transparent;">
+          <div style="display:flex;justify-content:space-between;gap:0.75rem;">
+            <div style="font-weight:600;">Queen's University / Innovation Centre</div>
+            <div class="mono" style="font-size:0.68rem;color:var(--text-muted);">04</div>
+          </div>
+          <div class="mono" style="font-size:0.72rem;color:var(--text-muted);">591 Victoria St, Kingston, ON K7K 4S1</div>
+        </button>
+      </div>
           </div>
         </div>
       </div>
@@ -972,7 +1221,7 @@
           </div>
           <div class="hero-cta">
             <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
-            <a class="btn" id="resume-drive-link" target="_blank" rel="noopener">Google Drive PDF â†—</a>
+            <a class="btn" id="resume-drive-link" target="_blank" rel="noopener">Google Drive PDF ↗</a>
           </div>
         </div>
 
@@ -981,7 +1230,7 @@
         <div class="no-print" style="margin-top:2rem;border:1px solid var(--border);background:var(--surface);padding:1.35rem;">
           <div class="section-head" style="margin-bottom:0.85rem;">
             <div>
-              <div class="section-kicker">queen's university Â· mechanical &amp; materials</div>
+              <div class="section-kicker">queen's university · mechanical &amp; materials</div>
               <h3 style="margin:0;">Coursework Index (<span id="course-count"></span>)</h3>
             </div>
             <input class="input" id="course-search" style="max-width:280px;" placeholder="grep course (e.g. MECH 350, fluid)..." oninput="renderCourses()">
@@ -1030,13 +1279,13 @@
             <div class="assistant-side">
               <strong class="mono" style="font-size:0.84rem;display:block;margin-bottom:0.75rem;">GEMINI CONNECTION</strong>
               <div class="field">
-                <label for="assistant-key">Gemini API key Â· this session only, never saved</label>
+                <label for="assistant-key">Gemini API key · this session only, never saved</label>
                 <input class="input" type="password" id="assistant-key" placeholder="paste key to start" autocomplete="off" oninput="sessionGeminiKey=this.value.trim(); renderAssistantState();">
               </div>
               <p class="mono" style="font-size:0.72rem;color:var(--text-muted);margin:0 0 0.9rem;" id="assistant-model-line"></p>
               <p style="font-size:0.82rem;color:var(--text-muted);margin:0 0 0.9rem;">Every change is shown to you first. Nothing is saved until you press Apply. It reads your private notes only when you ask it to.</p>
               <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
-                <button class="btn btn-sm" id="assistant-undo" onclick="undoAssistantChange()" disabled>Undo last change</button>
+                <button class="btn btn-sm" id="assistant-undo" onclick="undoAssistantChange()" disabled="">Undo last change</button>
                 <button class="btn btn-sm" onclick="clearAssistantChat()">New conversation</button>
               </div>
             </div>
@@ -1114,7 +1363,7 @@
               <ol style="padding-left:1.15rem;color:var(--text-muted);font-size:0.88rem;margin-top:0.75rem;">
                 <li>Host on GitHub Pages (<code class="mono">peterw8734.github.io</code>) for $0/month.</li>
                 <li>Edit showcase items inside Studio, then click <strong>Export Public index.html</strong>.</li>
-                <li>Only your <em>public</em> showcase data is baked into that exported fileâ€”private thoughts &amp; plans never leave your private vault.</li>
+                <li>Only your <em>public</em> showcase data is baked into that exported file—private thoughts &amp; plans never leave your private vault.</li>
               </ol>
               <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;">
                 <button class="btn btn-sm" onclick="exportPrivateJson()">Download Vault (.json)</button>
@@ -1131,7 +1380,7 @@
                   <button class="btn btn-sm" onclick="changePasscode()">Set</button>
                 </div>
               </div>
-              <div class="field"><label>GitHub PAT (gist scope Â· kept for this session only, never saved)</label><input class="input" type="password" id="gist-token" placeholder="ghp_..."></div>
+              <div class="field"><label>GitHub PAT (gist scope · kept for this session only, never saved)</label><input class="input" type="password" id="gist-token" placeholder="ghp_..."></div>
               <div class="field"><label>Secret Gist ID</label><input class="input" id="gist-id" placeholder="auto-filled on push"></div>
               <div style="display:flex;gap:0.45rem;">
                 <button class="btn btn-sm btn-primary" onclick="syncToGist()">Push Vault</button>
@@ -1146,8 +1395,8 @@
 
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
-      <span>Â© <span id="year"></span> peter wu // mechanical &amp; materials engineering</span>
-      <span><span class="footer-shortcut">press <span class="shortcut-key">âŒ˜K</span> for command palette Â· </span>$0 static build</span>
+      <span>© <span id="year">2026</span> peter wu // mechanical &amp; materials engineering</span>
+      <span><span class="footer-shortcut">press <span class="shortcut-key">Ctrl K</span> for command palette · </span>$0 static build</span>
     </div>
   </footer>
 
@@ -1177,250 +1426,524 @@
     </form>
   </section>
 
-
+  
   <script>
     /*__PUBLIC_SEED_START__*/
     const PUBLIC_SEED = {
-      profile: {
-        name: "Peter Wu",
-        status: "v2027.1 Â· Queen's Mechanical & Materials Engineering Â· Vancouver / Kingston",
-        bio: "5th-year Mechanical & Materials Engineering student at Queen's University (Smith School of Engineering). I build physical hardware, model thermal-fluid systems, and coordinate MEP design on $1B+ infrastructure.",
-        email: "21zw84@queensu.ca",
-        phone: "778-979-0885",
-        location: "Vancouver, BC Â· Kingston, ON",
-        linkedin: "https://www.linkedin.com/in/pw8734/",
-        github: "https://github.com/Tide747",
-        resumeUrl: "https://drive.google.com/file/d/1l1FrsbFz8p9uLV9YINJxnC1cm_3OPaQp/view?usp=sharing",
-        education: "BASc Mechanical & Materials Engineering, Queen's University (2022â€“2027)",
-        awards: "Dean's List Scholar (2023â€“2026 Â· GPA > 3.5)",
-        highschool: "New Westminster Secondary School (2018â€“2022)",
-        hobbies: ["Hiking & Outdoors", "Additive Manufacturing", "Scientific Reading"]
-      },
-      projects: [
-        {
-          id: "broadway-subway",
-          code: "EXP-01",
-          title: "Broadway Subway Project â€” Station MEP",
-          type: "Professional experience",
-          period: "2025â€“2026",
-          status: "Published",
-          skills: ["CAD", "Mechanical Design", "Planning", "Project Management"],
-          summary: "Design-Build MEP coordination across six new Millennium Line SkyTrain stations and cross-passages.",
-          details: `### Role & Scope\nManaged Mechanical, Electrical, and Plumbing (MEP) subcontractor execution on the Stations team for Vancouver's Millennium Line extension (6 new stations + tunnel cross-passages).\n\n### Design-Build Field Resolution\nâ€¢ Coordinated electrical (in-slab/surface conduits, equipment) and mechanical (piping, ducting, insulation) subcontractors.\nâ€¢ Audited IFC drawings before, during, and after construction for code compliance and constructability.\nâ€¢ **Floating Slab Conflict:** Resolved over-congested in-slab conduits in an elevated floating slab exceeding structural spacing limits by isolating life-safety systems (fire alarm, emergency lighting/power, PA) in-slab and transitioning remaining circuits to surface-mounted runs via designer RFIs and IFC redlines.`
-        },
-        {
-          id: "cancer-hospital",
-          code: "EXP-02",
-          title: "Hamdan Bin Rashid Cancer Hospital",
-          type: "Professional experience",
-          period: "2024",
-          status: "Published",
-          skills: ["Revit", "Ideate BIMlink", "ASHRAE 170", "Sanitary Design"],
-          summary: "Sanitary piping design and ASHRAE/UPC space classification for a $1B fast-track Dubai hospital at Stantec.",
-          details: `### Global Fast-Track Delivery\nCollaborated across Stantec teams in North America, India, Oceania, and the UK on a $1B comprehensive cancer hospital in Dubai.\n\n### Revit â†” Excel Automation & ASHRAE\nâ€¢ Built a Revit-to-Excel pipeline via **Ideate BIMlink** to link mechanical spaces with Uniform Plumbing Code (UPC) Fixture Unit load calculations.\nâ€¢ Classified rooms under **ASHRAE 62.1** & **ASHRAE 170** for airflow and pressurization, including negative-pressure infection control logic for specialty suites such as lumbar puncture rooms.\n\n### Multi-Stream Sanitary Engineering\nâ€¢ Routed sanitary risers enforcing 1% slope (â‰¥100 mm), 2% slope (â‰¤100 mm), and 45Â° bend rules across four waste streams: regular sanitary, chemical lab waste (neutralization), radioactive chemotherapy waste (underground decay tanks), and kitchen grease waste.`
-        },
-        {
-          id: "mech-461-hip-fan",
-          code: "MECH-461",
-          title: "Hip Fan Pack â€” Lead Apron Microclimate",
-          type: "School project",
-          period: "Winter 2026",
-          status: "Published",
-          skills: ["Heat Transfer", "CFD", "CAD", "Electronics", "Testing"],
-          summary: "Forced convective cooling model & benchtop validation rig for surgical radiation-protective lead aprons.",
-          details: `### Engineering Problem\nSurgeons wearing 0.25â€“0.50 mm Pb-eq aprons generate 100â€“140 W/mÂ² metabolic heat in 20â€“24Â°C ORs (ASHRAE 170), causing heat buildup inside 3â€“5 mm stagnant air gaps.\n\n### Hardware, Modeling & Rig\nâ€¢ **Teardown & CAD:** Reverse-engineered neck fan electronics (switch, PDB, USB-C charger, dual series cells, 5V PWM control) and designed a compact wearable extraction shroud.\nâ€¢ **Numerical Modeling:** Built 2D conjugate heat transfer & forced-flow channel models (SIM-01 passive vs. SIM-02 hip inlet) extending McLachlan (2026) and prior MECH 460/462 research.\nâ€¢ **Benchtop Validation:** Paired models with a heated-plate + cotton scrub + lead apron test rig (EXP-01/02) to quantify airflow dead zones and standoff spacing.`
-        },
-        {
-          id: "biomimic-hand",
-          code: "PRJ-01",
-          title: "Biomimic Prosthetic Hand",
-          type: "Personal Project",
-          period: "Iterative",
-          status: "Published",
-          skills: ["CAD", "Mechanical Design", "TPU / 3D Printing"],
-          summary: "Low-cost tendon-actuated robotic hand evolving from 1-piece 95A TPU flexures to a jointed PLA/TPU design.",
-          details: `### Material & Mechanism Iteration\nâ€¢ **Rev 1 (1-Piece 95A TPU):** Used 3D-printed TPU elasticity as an intrinsic antagonistic return spring, testing **Gyroid** and **Cross 3D** infills for quasi-isotropic stiffness.\nâ€¢ **Root Cause Analysis:** Identified cyclic layer delamination at flexing joints and small tendon moment arms ($M_J = F_t \\cdot d$) requiring oversized actuators.\nâ€¢ **Rev 2 (PLA Joints + TPU Bands):** Separated structural joints (PLA) from elastic return bands (TPU) to improve cycle durability while targeting lower joint friction and larger moment arms.`
-        },
-        {
-          id: "mech-323-gearbox",
-          code: "MECH-323",
-          title: "Two-Speed Shifting Competition Gearbox",
-          type: "School project",
-          period: "2025",
-          status: "Published",
-          skills: ["Machine Design", "Fatigue Analysis", "CAD", "Testing"],
-          summary: "3D-printable two-speed spur gearbox balancing hill-climb torque and flat speed with full shaft fatigue sizing.",
-          details: `### Three-Phase Validation\nâ€¢ **Phase 1 â€” Architecture:** Selected a tool-free shifting two-speed gearbox with 20Â° full-depth, 1.5 mm module spur gears in a compact 3D-printable housing.\nâ€¢ **Phase 2 â€” Gear Contact & Bending:** Pinion pitting resistance governed the hill-climb gear set, driving a **19.5 mm minimum face width**.\nâ€¢ **Phase 3 â€” Shaft Fatigue:** Evaluated combined bending/torsion, fillets, and keyway stress concentrations; upsized the critical sprocket section from **6.35 mm to 9.5 mm** to meet the target fatigue safety factor.`
-        },
-        {
-          id: "esp-now-controller",
-          code: "PRJ-02",
-          title: "ESP-NOW Wireless RC Controller",
-          type: "Personal Project",
-          period: "In Progress",
-          status: "Published",
-          skills: ["ESP32", "MicroPython", "Electronics", "CAD"],
-          summary: "Low-latency (<100 ms, â‰¥30 m) MicroPython RC link using ESP32-C3, ESP32-WROOM, and OLED speed telemetry.",
-          details: `### Hardware & Protocol\nâ€¢ **TX:** ESP32-C3 + KY-023 joystick + 0.42" OLED + buttons.\nâ€¢ **RX & Power:** ESP32-WROOM + L298N mini motor driver + 18650 cell + TP4056 + MT3608 step-up.\nâ€¢ **Firmware:** MicroPython over 2.4 GHz ESP-NOW (250-byte non-LOS packets) targeting 0â€“100% throttle, Â±45Â° proportional steering, emergency brake, and â‰¥2 hr runtime.`
-        },
-        {
-          id: "apsc-200-matrix",
-          code: "APSC-200",
-          title: "Compliant Cushioning Matrix (Saddle)",
-          type: "School project",
-          period: "2023",
-          status: "Published",
-          skills: ["SolidWorks FEA", "CAD", "Testing", "Data Analysis"],
-          summary: "Weighted concept selection, SolidWorks FEA, and physical rebound testing of 3D-printed lattice pads.",
-          details: `### Design & Empirical Correlation\nâ€¢ Screened sports cushioning domains via bracket voting and weighted decision matrices, selecting an equestrian saddle pad.\nâ€¢ Evaluated 4 lattice shapes in **SolidWorks FEA**, then ran static compression and dynamic rebound tests to characterize FEA-to-physical deviation, porosity, and durability.`
-        },
-        {
-          id: "hiby-magsafe",
-          code: "PRJ-03",
-          title: "HIBY W4 MagSafe DAC Case",
-          type: "Personal Project",
-          period: "2026",
-          status: "Published",
-          skills: ["CAD", "Metrology", "3D Printing", "Testing"],
-          summary: "Caliper-measured 3D-printed MagSafe enclosure replacing pricey N52 arcs with a circular N25 magnet array.",
-          details: `### Cost & Tolerance Engineering\nâ€¢ Reverse-engineered the HIBY W4 DAC with calipers, tuning **0.2 mm printer tolerances** across iterative prints.\nâ€¢ Replaced costly N52 arc magnets with polarity-matched **N25 4Ã—4Ã—2 mm** magnets arranged in a circular ring.`
-        },
-        {
-          id: "mech-444-train",
-          code: "MECH-444",
-          title: "CFD of Varying Train Nose Angles",
-          type: "School project",
-          period: "2026",
-          status: "Published",
-          skills: ["CFD", "Python", "Data Analysis", "Simulations"],
-          summary: "Aerodynamic drag and stagnation pressure study across varying high-speed train nose geometries.",
-          details: `### Scope\nSimulated external airflow across candidate nose angles to quantify drag coefficients and wake structures, paired with Python post-processing.`
-        },
-        {
-          id: "graphene-project",
-          code: "PRJ-04",
-          title: "Graphene â€” Agentic Engineering",
-          type: "Personal Project",
-          period: "Active",
-          status: "Published",
-          skills: ["Agentic Engineering", "Data Analysis", "Planning", "Testing"],
-          summary: "Personal R&D project applying agentic engineering workflows, structured evaluation, and testing.",
-          details: `### Overview\nActive personal R&D exploration focused on agentic engineering loops, repeatable evaluation metrics, and automated testing.`
-        }
+  "profile": {
+    "name": "Peter Wu",
+    "status": "v2027.1 · Queen's Mechanical & Materials Engineering · Vancouver / Kingston",
+    "bio": "5th-year Mechanical & Materials Engineering student at Queen's University (Smith School of Engineering). I build physical hardware, model thermal-fluid systems, and coordinate MEP design on $1B+ infrastructure.",
+    "email": "21zw84@queensu.ca",
+    "phone": "778-979-0885",
+    "location": "Vancouver, BC · Kingston, ON",
+    "linkedin": "https://www.linkedin.com/in/pw8734/",
+    "github": "https://github.com/Tide747",
+    "resumeUrl": "https://drive.google.com/file/d/1l1FrsbFz8p9uLV9YINJxnC1cm_3OPaQp/view?usp=sharing",
+    "education": "BASc Mechanical & Materials Engineering, Queen's University (2022–2027)",
+    "awards": "Dean's List Scholar (2023–2026 · GPA > 3.5)",
+    "highschool": "New Westminster Secondary School (2018–2022)",
+    "hobbies": [
+      "Hiking & Outdoors",
+      "Additive Manufacturing",
+      "Scientific Reading"
+    ]
+  },
+  "projects": [
+    {
+      "id": "broadway-subway",
+      "code": "EXP-01",
+      "title": "Broadway Subway Project — Station MEP",
+      "type": "Professional experience",
+      "period": "2025–2026",
+      "status": "Published",
+      "skills": [
+        "CAD",
+        "Mechanical Design",
+        "Planning",
+        "Project Management"
       ],
-      experiences: [
-        {
-          id: "exp-broadway",
-          role: "Mechanical Engineering Intern (MEP Coordinator)",
-          org: "Broadway Subway Project Corporation / ACCIONA",
-          location: "Vancouver, BC",
-          period: "May 2025 â€“ Sept 2026",
-          bullets: [
-            "Managed MEP subcontractor coordination across six Millennium Line SkyTrain stations and tunnel cross-passages.",
-            "Audited IFC drawings and resolved critical floating-slab conduit congestion via life-safety triage and IFC redlines."
-          ]
-        },
-        {
-          id: "exp-ddic",
-          role: "Volunteer Supervisor",
-          org: "Dunin-Deshpande Innovation Centre, Queen's University",
-          location: "Kingston, ON",
-          period: "Sep 2023 â€“ Apr 2025",
-          bullets: [
-            "Coordinated volunteers, stakeholder communication, and milestone tracking across student venture teams."
-          ]
-        },
-        {
-          id: "exp-stantec",
-          role: "Mechanical Engineering Intern",
-          org: "Stantec",
-          location: "Vancouver, BC",
-          period: "May 2024 â€“ Aug 2024",
-          bullets: [
-            "Designed sanitary, chemical, radioactive decay, and grease waste piping for the $1B Hamdan Bin Rashid Cancer Hospital (Dubai).",
-            "Automated Revit-to-Excel fixture unit tracking with Ideate BIMlink, classified ASHRAE 62.1/170 spaces, and supported VGH renovations."
-          ]
-        },
-        {
-          id: "exp-siaron",
-          role: "Warehouse Technician",
-          org: "Siaron Medical Ltd.",
-          location: "Vancouver, BC",
-          period: "Jun 2023 â€“ Aug 2023",
-          bullets: [
-            "Dismantled CT systems and mobile ultrasound units (Siemens, GE, Toshiba) to salvage and inventory vendable components."
-          ]
-        },
-        {
-          id: "exp-qbit",
-          role: "General Member",
-          org: "Queen's Biomedical Innovation Team",
-          location: "Kingston, ON",
-          period: "Oct 2022 â€“ May 2023",
-          bullets: [
-            "Modeled trail helmet enclosures in Fusion 360 and researched functional textiles for 3D-printed prototypes."
-          ]
-        },
-        {
-          id: "exp-freegeek",
-          role: "Volunteer",
-          org: "Free Geek Vancouver",
-          location: "Vancouver, BC",
-          period: "Aug 2016 â€“ Sep 2020",
-          bullets: [
-            "Electronics reuse, hardware disassembly, diagnostics, and community recycling."
-          ]
-        }
+      "summary": "Design-Build MEP coordination across six new Millennium Line SkyTrain stations and cross-passages.",
+      "details": "### Role & Scope\nManaged Mechanical, Electrical, and Plumbing (MEP) subcontractor execution on the Stations team for Vancouver's Millennium Line extension (6 new stations + tunnel cross-passages).\n\n### Design-Build Field Resolution\n• Coordinated electrical (in-slab/surface conduits, equipment) and mechanical (piping, ducting, insulation) subcontractors.\n• Audited IFC drawings before, during, and after construction for code compliance and constructability.\n• **Floating Slab Conflict:** Resolved over-congested in-slab conduits in an elevated floating slab exceeding structural spacing limits by isolating life-safety systems (fire alarm, emergency lighting/power, PA) in-slab and transitioning remaining circuits to surface-mounted runs via designer RFIs and IFC redlines."
+    },
+    {
+      "id": "cancer-hospital",
+      "code": "EXP-02",
+      "title": "Hamdan Bin Rashid Cancer Hospital",
+      "type": "Professional experience",
+      "period": "2024",
+      "status": "Published",
+      "skills": [
+        "Revit",
+        "Ideate BIMlink",
+        "ASHRAE 170",
+        "Sanitary Design"
       ],
-      workplaces: [
-        { name: "Broadway Subway Project (ACCIONA)", address: "2498 Cambie St, Vancouver, BC V5Z", lat: 49.261, lon: -123.114 },
-        { name: "Stantec Vancouver", address: "1100-111 Dunsmuir St, Vancouver, BC V6B 6A3", lat: 49.283, lon: -123.113 },
-        { name: "Siaron Medical Ltd.", address: "8392 Prince Edward St, Vancouver, BC V5X 3R9", lat: 49.212, lon: -123.095 },
-        { name: "Queen's University / Innovation Centre", address: "591 Victoria St, Kingston, ON K7K 4S1", lat: 44.226, lon: -76.495 }
+      "summary": "Sanitary piping design and ASHRAE/UPC space classification for a $1B fast-track Dubai hospital at Stantec.",
+      "details": "### Global Fast-Track Delivery\nCollaborated across Stantec teams in North America, India, Oceania, and the UK on a $1B comprehensive cancer hospital in Dubai.\n\n### Revit ↔ Excel Automation & ASHRAE\n• Built a Revit-to-Excel pipeline via **Ideate BIMlink** to link mechanical spaces with Uniform Plumbing Code (UPC) Fixture Unit load calculations.\n• Classified rooms under **ASHRAE 62.1** & **ASHRAE 170** for airflow and pressurization, including negative-pressure infection control logic for specialty suites such as lumbar puncture rooms.\n\n### Multi-Stream Sanitary Engineering\n• Routed sanitary risers enforcing 1% slope (≥100 mm), 2% slope (≤100 mm), and 45° bend rules across four waste streams: regular sanitary, chemical lab waste (neutralization), radioactive chemotherapy waste (underground decay tanks), and kitchen grease waste."
+    },
+    {
+      "id": "mech-461-hip-fan",
+      "code": "MECH-461",
+      "title": "Hip Fan Pack — Lead Apron Microclimate",
+      "type": "School project",
+      "period": "Winter 2026",
+      "status": "Published",
+      "skills": [
+        "Heat Transfer",
+        "CFD",
+        "CAD",
+        "Electronics",
+        "Testing"
       ],
-      courses: [
-        ["MECH 202", "Computational Tools I", "Computation", "Vector calculus, numerical ODEs, numerical integration, Python."],
-        ["MECH 203", "Computational Tools II", "Computation", "Advanced numerical and computational methods."],
-        ["MECH 302", "Computational Tools III", "Computation", "Advanced numerical modeling and engineering computation."],
-        ["APSC 143", "Intro to Computer Programming", "Computation", "Foundational programming concepts for engineers."],
-        ["MECH 210", "Electronic Circuits & Motors", "Mechatronics", "Circuits, power electronics, motors, mechatronic actuation."],
-        ["MECH 217", "Measurement in Mechatronics", "Mechatronics", "Instrumentation, sensors, DAQ, measurement techniques."],
-        ["MECH 310", "Digital Systems for Mechatronics", "Mechatronics", "Digital logic, embedded systems, microcontrollers."],
-        ["MECH 350", "Automatic Control", "Mechatronics", "Control theory, feedback systems, stability, dynamic control."],
-        ["MECH 221", "Solid Mechanics I", "Design & Solids", "Stress, strain, axial loading, torsion, bending."],
-        ["MECH 321", "Solid Mechanics II", "Design & Solids", "Advanced stress analysis, elasticity, structural behavior."],
-        ["MECH 228", "Kinematics and Dynamics", "Design & Solids", "Motion, forces, mechanisms, dynamic system behavior."],
-        ["MECH 328", "Dynamics and Vibration", "Design & Solids", "Vibrational analysis, dynamic response, system modeling."],
-        ["MECH 323", "Machine Design I", "Design & Solids", "Machine elements, fatigue/failure analysis, gear & shaft design."],
-        ["APSC 162", "Engineering Graphics", "Design & Solids", "Technical drawing, CAD, engineering visualization."],
-        ["APSC 182", "Applied Engineering Mechanics", "Design & Solids", "Statics and introductory mechanics."],
-        ["MECH 230", "Thermodynamics I", "Thermo-Fluids", "Thermodynamic laws, energy, work, heat, power cycles."],
-        ["MECH 330", "Applied Thermodynamics II", "Thermo-Fluids", "Advanced thermodynamic cycles and applications."],
-        ["MECH 241", "Fluid Mechanics I", "Thermo-Fluids", "Fluid statics, conservation laws, internal/external flow."],
-        ["MECH 341", "Fluid Mechanics II", "Thermo-Fluids", "Advanced fluid dynamics and engineering applications."],
-        ["MECH 346", "Heat Transfer", "Thermo-Fluids", "Conduction, convection, radiation, thermal systems."],
-        ["MECH 211", "Manufacturing Methods", "Materials & Mfg", "Core manufacturing processes and methods."],
-        ["MECH 212", "Machine Tool Laboratory", "Materials & Mfg", "Practical machining and machine tool laboratory."],
-        ["MECH 270", "Materials Science & Engineering", "Materials & Mfg", "Structure, properties, processing of engineering materials."],
-        ["MECH 273", "Materials Science Lab", "Materials & Mfg", "Experimental materials characterization lab."],
-        ["MECH 398", "Mechanical Engineering Lab I", "Materials & Mfg", "Third-year experimental engineering laboratory."],
-        ["MECH 399", "Mechanical Engineering Lab II", "Materials & Mfg", "Advanced mechanical engineering laboratory."],
-        ["APSC 101", "Engineering Design & Practice", "Design & Solids", "First-year design foundations, teamwork, prototyping."],
-        ["APSC 102", "Experimentation", "Materials & Mfg", "Measurement, error analysis, laboratory practice."],
-        ["APSC 103", "Client-Based Design Project", "Design & Solids", "Team-based engineering design with real clients."],
-        ["APSC 200", "Engineering Design & Practice II", "Design & Solids", "Advanced engineering design, testing, communication."],
-        ["APSC 221", "Engineering Economics", "Other", "Economic analysis, cost modeling, decision-making."],
-        ["APSC 293", "Engineering Communications", "Other", "Technical communication for engineering practice."],
-        ["APSC 111", "Physics I", "Other", "Mechanics, waves, foundational physics."],
-        ["APSC 112", "Physics II", "Other", "Electricity, magnetism, physical principles."],
-        ["APSC 131", "Chemistry and Materials", "Materials & Mfg", "Introductory chemistry with engineering applications."],
-        ["APSC 132", "Chemistry of Natural/Eng. Systems", "Materials & Mfg", "Chemical principles applied to engineered systems."],
-        ["APSC 151", "Earth Systems Engineering", "Other", "Earth systems, sustainability, environmental engineering."],
-        ["APSC 171", "Calculus I", "Computation", "Differential calculus for engineering."],
-        ["APSC 172", "Calculus II", "Computation", "Integral calculus and series."],
-        ["APSC 174", "Linear Algebra", "Computation", "Vectors, matrices, linear transformations."]
+      "summary": "Forced convective cooling model & benchtop validation rig for surgical radiation-protective lead aprons.",
+      "details": "### Engineering Problem\nSurgeons wearing 0.25–0.50 mm Pb-eq aprons generate 100–140 W/m² metabolic heat in 20–24°C ORs (ASHRAE 170), causing heat buildup inside 3–5 mm stagnant air gaps.\n\n### Hardware, Modeling & Rig\n• **Teardown & CAD:** Reverse-engineered neck fan electronics (switch, PDB, USB-C charger, dual series cells, 5V PWM control) and designed a compact wearable extraction shroud.\n• **Numerical Modeling:** Built 2D conjugate heat transfer & forced-flow channel models (SIM-01 passive vs. SIM-02 hip inlet) extending McLachlan (2026) and prior MECH 460/462 research.\n• **Benchtop Validation:** Paired models with a heated-plate + cotton scrub + lead apron test rig (EXP-01/02) to quantify airflow dead zones and standoff spacing."
+    },
+    {
+      "id": "biomimic-hand",
+      "code": "PRJ-01",
+      "title": "Biomimic Prosthetic Hand",
+      "type": "Personal Project",
+      "period": "Iterative",
+      "status": "Published",
+      "skills": [
+        "CAD",
+        "Mechanical Design",
+        "TPU / 3D Printing"
+      ],
+      "summary": "Low-cost tendon-actuated robotic hand evolving from 1-piece 95A TPU flexures to a jointed PLA/TPU design.",
+      "details": "### Material & Mechanism Iteration\n• **Rev 1 (1-Piece 95A TPU):** Used 3D-printed TPU elasticity as an intrinsic antagonistic return spring, testing **Gyroid** and **Cross 3D** infills for quasi-isotropic stiffness.\n• **Root Cause Analysis:** Identified cyclic layer delamination at flexing joints and small tendon moment arms ($M_J = F_t \\cdot d$) requiring oversized actuators.\n• **Rev 2 (PLA Joints + TPU Bands):** Separated structural joints (PLA) from elastic return bands (TPU) to improve cycle durability while targeting lower joint friction and larger moment arms."
+    },
+    {
+      "id": "mech-323-gearbox",
+      "code": "MECH-323",
+      "title": "Two-Speed Shifting Competition Gearbox",
+      "type": "School project",
+      "period": "2025",
+      "status": "Published",
+      "skills": [
+        "Machine Design",
+        "Fatigue Analysis",
+        "CAD",
+        "Testing"
+      ],
+      "summary": "3D-printable two-speed spur gearbox balancing hill-climb torque and flat speed with full shaft fatigue sizing.",
+      "details": "### Three-Phase Validation\n• **Phase 1 — Architecture:** Selected a tool-free shifting two-speed gearbox with 20° full-depth, 1.5 mm module spur gears in a compact 3D-printable housing.\n• **Phase 2 — Gear Contact & Bending:** Pinion pitting resistance governed the hill-climb gear set, driving a **19.5 mm minimum face width**.\n• **Phase 3 — Shaft Fatigue:** Evaluated combined bending/torsion, fillets, and keyway stress concentrations; upsized the critical sprocket section from **6.35 mm to 9.5 mm** to meet the target fatigue safety factor."
+    },
+    {
+      "id": "esp-now-controller",
+      "code": "PRJ-02",
+      "title": "ESP-NOW Wireless RC Controller",
+      "type": "Personal Project",
+      "period": "In Progress",
+      "status": "Published",
+      "skills": [
+        "ESP32",
+        "MicroPython",
+        "Electronics",
+        "CAD"
+      ],
+      "summary": "Low-latency (<100 ms, ≥30 m) MicroPython RC link using ESP32-C3, ESP32-WROOM, and OLED speed telemetry.",
+      "details": "### Hardware & Protocol\n• **TX:** ESP32-C3 + KY-023 joystick + 0.42\" OLED + buttons.\n• **RX & Power:** ESP32-WROOM + L298N mini motor driver + 18650 cell + TP4056 + MT3608 step-up.\n• **Firmware:** MicroPython over 2.4 GHz ESP-NOW (250-byte non-LOS packets) targeting 0–100% throttle, ±45° proportional steering, emergency brake, and ≥2 hr runtime."
+    },
+    {
+      "id": "apsc-200-matrix",
+      "code": "APSC-200",
+      "title": "Compliant Cushioning Matrix (Saddle)",
+      "type": "School project",
+      "period": "2023",
+      "status": "Published",
+      "skills": [
+        "SolidWorks FEA",
+        "CAD",
+        "Testing",
+        "Data Analysis"
+      ],
+      "summary": "Weighted concept selection, SolidWorks FEA, and physical rebound testing of 3D-printed lattice pads.",
+      "details": "### Design & Empirical Correlation\n• Screened sports cushioning domains via bracket voting and weighted decision matrices, selecting an equestrian saddle pad.\n• Evaluated 4 lattice shapes in **SolidWorks FEA**, then ran static compression and dynamic rebound tests to characterize FEA-to-physical deviation, porosity, and durability."
+    },
+    {
+      "id": "hiby-magsafe",
+      "code": "PRJ-03",
+      "title": "HIBY W4 MagSafe DAC Case",
+      "type": "Personal Project",
+      "period": "2026",
+      "status": "Published",
+      "skills": [
+        "CAD",
+        "Metrology",
+        "3D Printing",
+        "Testing"
+      ],
+      "summary": "Caliper-measured 3D-printed MagSafe enclosure replacing pricey N52 arcs with a circular N25 magnet array.",
+      "details": "### Cost & Tolerance Engineering\n• Reverse-engineered the HIBY W4 DAC with calipers, tuning **0.2 mm printer tolerances** across iterative prints.\n• Replaced costly N52 arc magnets with polarity-matched **N25 4×4×2 mm** magnets arranged in a circular ring."
+    },
+    {
+      "id": "mech-444-train",
+      "code": "MECH-444",
+      "title": "CFD of Varying Train Nose Angles",
+      "type": "School project",
+      "period": "2026",
+      "status": "Published",
+      "skills": [
+        "CFD",
+        "Python",
+        "Data Analysis",
+        "Simulations"
+      ],
+      "summary": "Aerodynamic drag and stagnation pressure study across varying high-speed train nose geometries.",
+      "details": "### Scope\nSimulated external airflow across candidate nose angles to quantify drag coefficients and wake structures, paired with Python post-processing."
+    },
+    {
+      "id": "graphene-project",
+      "code": "PRJ-04",
+      "title": "Graphene — Agentic Engineering",
+      "type": "Personal Project",
+      "period": "Active",
+      "status": "Published",
+      "skills": [
+        "Agentic Engineering",
+        "Data Analysis",
+        "Planning",
+        "Testing"
+      ],
+      "summary": "Personal R&D project applying agentic engineering workflows, structured evaluation, and testing.",
+      "details": "### Overview\nActive personal R&D exploration focused on agentic engineering loops, repeatable evaluation metrics, and automated testing."
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-broadway",
+      "role": "Mechanical Engineering Intern (MEP Coordinator)",
+      "org": "Broadway Subway Project Corporation / ACCIONA",
+      "location": "Vancouver, BC",
+      "period": "May 2025 – Sept 2026",
+      "bullets": [
+        "Managed MEP subcontractor coordination across six Millennium Line SkyTrain stations and tunnel cross-passages.",
+        "Audited IFC drawings and resolved critical floating-slab conduit congestion via life-safety triage and IFC redlines."
       ]
-    };
+    },
+    {
+      "id": "exp-ddic",
+      "role": "Volunteer Supervisor",
+      "org": "Dunin-Deshpande Innovation Centre, Queen's University",
+      "location": "Kingston, ON",
+      "period": "Sep 2023 – Apr 2025",
+      "bullets": [
+        "Coordinated volunteers, stakeholder communication, and milestone tracking across student venture teams."
+      ]
+    },
+    {
+      "id": "exp-stantec",
+      "role": "Mechanical Engineering Intern",
+      "org": "Stantec",
+      "location": "Vancouver, BC",
+      "period": "May 2024 – Aug 2024",
+      "bullets": [
+        "Designed sanitary, chemical, radioactive decay, and grease waste piping for the $1B Hamdan Bin Rashid Cancer Hospital (Dubai).",
+        "Automated Revit-to-Excel fixture unit tracking with Ideate BIMlink, classified ASHRAE 62.1/170 spaces, and supported VGH renovations."
+      ]
+    },
+    {
+      "id": "exp-siaron",
+      "role": "Warehouse Technician",
+      "org": "Siaron Medical Ltd.",
+      "location": "Vancouver, BC",
+      "period": "Jun 2023 – Aug 2023",
+      "bullets": [
+        "Dismantled CT systems and mobile ultrasound units (Siemens, GE, Toshiba) to salvage and inventory vendable components."
+      ]
+    },
+    {
+      "id": "exp-qbit",
+      "role": "General Member",
+      "org": "Queen's Biomedical Innovation Team",
+      "location": "Kingston, ON",
+      "period": "Oct 2022 – May 2023",
+      "bullets": [
+        "Modeled trail helmet enclosures in Fusion 360 and researched functional textiles for 3D-printed prototypes."
+      ]
+    },
+    {
+      "id": "exp-freegeek",
+      "role": "Volunteer",
+      "org": "Free Geek Vancouver",
+      "location": "Vancouver, BC",
+      "period": "Aug 2016 – Sep 2020",
+      "bullets": [
+        "Electronics reuse, hardware disassembly, diagnostics, and community recycling."
+      ]
+    }
+  ],
+  "workplaces": [
+    {
+      "name": "Broadway Subway Project (ACCIONA)",
+      "address": "2498 Cambie St, Vancouver, BC V5Z",
+      "lat": 49.261,
+      "lon": -123.114
+    },
+    {
+      "name": "Stantec Vancouver",
+      "address": "1100-111 Dunsmuir St, Vancouver, BC V6B 6A3",
+      "lat": 49.283,
+      "lon": -123.113
+    },
+    {
+      "name": "Siaron Medical Ltd.",
+      "address": "8392 Prince Edward St, Vancouver, BC V5X 3R9",
+      "lat": 49.212,
+      "lon": -123.095
+    },
+    {
+      "name": "Queen's University / Innovation Centre",
+      "address": "591 Victoria St, Kingston, ON K7K 4S1",
+      "lat": 44.226,
+      "lon": -76.495
+    }
+  ],
+  "courses": [
+    [
+      "MECH 202",
+      "Computational Tools I",
+      "Computation",
+      "Vector calculus, numerical ODEs, numerical integration, Python."
+    ],
+    [
+      "MECH 203",
+      "Computational Tools II",
+      "Computation",
+      "Advanced numerical and computational methods."
+    ],
+    [
+      "MECH 302",
+      "Computational Tools III",
+      "Computation",
+      "Advanced numerical modeling and engineering computation."
+    ],
+    [
+      "APSC 143",
+      "Intro to Computer Programming",
+      "Computation",
+      "Foundational programming concepts for engineers."
+    ],
+    [
+      "MECH 210",
+      "Electronic Circuits & Motors",
+      "Mechatronics",
+      "Circuits, power electronics, motors, mechatronic actuation."
+    ],
+    [
+      "MECH 217",
+      "Measurement in Mechatronics",
+      "Mechatronics",
+      "Instrumentation, sensors, DAQ, measurement techniques."
+    ],
+    [
+      "MECH 310",
+      "Digital Systems for Mechatronics",
+      "Mechatronics",
+      "Digital logic, embedded systems, microcontrollers."
+    ],
+    [
+      "MECH 350",
+      "Automatic Control",
+      "Mechatronics",
+      "Control theory, feedback systems, stability, dynamic control."
+    ],
+    [
+      "MECH 221",
+      "Solid Mechanics I",
+      "Design & Solids",
+      "Stress, strain, axial loading, torsion, bending."
+    ],
+    [
+      "MECH 321",
+      "Solid Mechanics II",
+      "Design & Solids",
+      "Advanced stress analysis, elasticity, structural behavior."
+    ],
+    [
+      "MECH 228",
+      "Kinematics and Dynamics",
+      "Design & Solids",
+      "Motion, forces, mechanisms, dynamic system behavior."
+    ],
+    [
+      "MECH 328",
+      "Dynamics and Vibration",
+      "Design & Solids",
+      "Vibrational analysis, dynamic response, system modeling."
+    ],
+    [
+      "MECH 323",
+      "Machine Design I",
+      "Design & Solids",
+      "Machine elements, fatigue/failure analysis, gear & shaft design."
+    ],
+    [
+      "APSC 162",
+      "Engineering Graphics",
+      "Design & Solids",
+      "Technical drawing, CAD, engineering visualization."
+    ],
+    [
+      "APSC 182",
+      "Applied Engineering Mechanics",
+      "Design & Solids",
+      "Statics and introductory mechanics."
+    ],
+    [
+      "MECH 230",
+      "Thermodynamics I",
+      "Thermo-Fluids",
+      "Thermodynamic laws, energy, work, heat, power cycles."
+    ],
+    [
+      "MECH 330",
+      "Applied Thermodynamics II",
+      "Thermo-Fluids",
+      "Advanced thermodynamic cycles and applications."
+    ],
+    [
+      "MECH 241",
+      "Fluid Mechanics I",
+      "Thermo-Fluids",
+      "Fluid statics, conservation laws, internal/external flow."
+    ],
+    [
+      "MECH 341",
+      "Fluid Mechanics II",
+      "Thermo-Fluids",
+      "Advanced fluid dynamics and engineering applications."
+    ],
+    [
+      "MECH 346",
+      "Heat Transfer",
+      "Thermo-Fluids",
+      "Conduction, convection, radiation, thermal systems."
+    ],
+    [
+      "MECH 211",
+      "Manufacturing Methods",
+      "Materials & Mfg",
+      "Core manufacturing processes and methods."
+    ],
+    [
+      "MECH 212",
+      "Machine Tool Laboratory",
+      "Materials & Mfg",
+      "Practical machining and machine tool laboratory."
+    ],
+    [
+      "MECH 270",
+      "Materials Science & Engineering",
+      "Materials & Mfg",
+      "Structure, properties, processing of engineering materials."
+    ],
+    [
+      "MECH 273",
+      "Materials Science Lab",
+      "Materials & Mfg",
+      "Experimental materials characterization lab."
+    ],
+    [
+      "MECH 398",
+      "Mechanical Engineering Lab I",
+      "Materials & Mfg",
+      "Third-year experimental engineering laboratory."
+    ],
+    [
+      "MECH 399",
+      "Mechanical Engineering Lab II",
+      "Materials & Mfg",
+      "Advanced mechanical engineering laboratory."
+    ],
+    [
+      "APSC 101",
+      "Engineering Design & Practice",
+      "Design & Solids",
+      "First-year design foundations, teamwork, prototyping."
+    ],
+    [
+      "APSC 102",
+      "Experimentation",
+      "Materials & Mfg",
+      "Measurement, error analysis, laboratory practice."
+    ],
+    [
+      "APSC 103",
+      "Client-Based Design Project",
+      "Design & Solids",
+      "Team-based engineering design with real clients."
+    ],
+    [
+      "APSC 200",
+      "Engineering Design & Practice II",
+      "Design & Solids",
+      "Advanced engineering design, testing, communication."
+    ],
+    [
+      "APSC 221",
+      "Engineering Economics",
+      "Other",
+      "Economic analysis, cost modeling, decision-making."
+    ],
+    [
+      "APSC 293",
+      "Engineering Communications",
+      "Other",
+      "Technical communication for engineering practice."
+    ],
+    [
+      "APSC 111",
+      "Physics I",
+      "Other",
+      "Mechanics, waves, foundational physics."
+    ],
+    [
+      "APSC 112",
+      "Physics II",
+      "Other",
+      "Electricity, magnetism, physical principles."
+    ],
+    [
+      "APSC 131",
+      "Chemistry and Materials",
+      "Materials & Mfg",
+      "Introductory chemistry with engineering applications."
+    ],
+    [
+      "APSC 132",
+      "Chemistry of Natural/Eng. Systems",
+      "Materials & Mfg",
+      "Chemical principles applied to engineered systems."
+    ],
+    [
+      "APSC 151",
+      "Earth Systems Engineering",
+      "Other",
+      "Earth systems, sustainability, environmental engineering."
+    ],
+    [
+      "APSC 171",
+      "Calculus I",
+      "Computation",
+      "Differential calculus for engineering."
+    ],
+    [
+      "APSC 172",
+      "Calculus II",
+      "Computation",
+      "Integral calculus and series."
+    ],
+    [
+      "APSC 174",
+      "Linear Algebra",
+      "Computation",
+      "Vectors, matrices, linear transformations."
+    ]
+  ]
+};
     /*__PUBLIC_SEED_END__*/
 
     // Private Studio data lives in private-seed.js (local only, never exported or published).
@@ -1492,7 +2015,7 @@
 
     // Show the right shortcut for the platform
     const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-    document.querySelectorAll(".shortcut-key").forEach(el => { el.textContent = IS_MAC ? "âŒ˜K" : "Ctrl K"; });
+    document.querySelectorAll(".shortcut-key").forEach(el => { el.textContent = IS_MAC ? "⌘K" : "Ctrl K"; });
 
     // Hide the Studio entry when no private data is present (e.g. on the published site)
     const STUDIO_AVAILABLE = () => !!privateData.passcodeHash;
@@ -1549,7 +2072,7 @@
           <path d="M 18 52 C 50 52, 65 24, 132 24" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
           <path d="M 18 40 C 55 40, 72 18, 132 18" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-dasharray="3 3"/>
           <circle cx="24" cy="48" r="5" fill="none" stroke="var(--accent)"/>
-          <text x="10" y="21" font-size="7" fill="currentColor" opacity="0.6" font-family="monospace">Î”T FORCED FLOW</text>
+          <text x="10" y="21" font-size="7" fill="currentColor" opacity="0.6" font-family="monospace">ΔT FORCED FLOW</text>
         </svg>`;
       }
       if (id === "mech-323-gearbox" || id === "biomimic-hand") {
@@ -1569,12 +2092,12 @@
       const p = publicData.profile;
       document.getElementById("hero-status").textContent = p.status;
       document.getElementById("hero-bio").textContent = p.bio;
-      document.getElementById("hero-contact-inline").textContent = `${p.email} Â· ${p.phone}`;
+      document.getElementById("hero-contact-inline").textContent = `${p.email} · ${p.phone}`;
       document.getElementById("hero-actions").innerHTML = `
         <a class="btn btn-primary" href="mailto:${esc(p.email)}">email me</a>
-        <a class="btn btn-quiet" href="${esc(p.linkedin)}" target="_blank" rel="noopener">linkedin â†—</a>
-        <a class="btn btn-quiet" href="${esc(p.resumeUrl)}" target="_blank" rel="noopener">resume.pdf â†—</a>
-        <a class="btn btn-quiet" href="${esc(p.github)}" target="_blank" rel="noopener">github â†—</a>
+        <a class="btn btn-quiet" href="${esc(p.linkedin)}" target="_blank" rel="noopener">linkedin ↗</a>
+        <a class="btn btn-quiet" href="${esc(p.resumeUrl)}" target="_blank" rel="noopener">resume.pdf ↗</a>
+        <a class="btn btn-quiet" href="${esc(p.github)}" target="_blank" rel="noopener">github ↗</a>
         <button class="btn btn-quiet" onclick="switchView('resume')">cv &amp; ${publicData.courses.length} courses</button>
       `;
 
@@ -1604,7 +2127,7 @@
           <span class="ledger-title">${esc(pr.title)}</span>
           <span class="ledger-sum">${esc(pr.summary)}</span>
           <span class="ledger-type">${esc(pr.type)}</span>
-          <span class="ledger-arrow" aria-hidden="true">â†’</span>
+          <span class="ledger-arrow" aria-hidden="true">→</span>
         </button>
       `).join("");
 
@@ -1613,7 +2136,7 @@
         <div class="exp-row">
           <div class="exp-top">
             <strong>${esc(e.role)}</strong>
-            <div class="mono" style="font-size:0.78rem;color:var(--accent);">${esc(e.org)} Â· ${esc(e.location)}</div>
+            <div class="mono" style="font-size:0.78rem;color:var(--accent);">${esc(e.org)} · ${esc(e.location)}</div>
             <div class="mono" style="font-size:0.74rem;color:var(--text-muted);">${esc(e.period)}</div>
           </div>
           <ul class="exp-bullets">${(e.bullets || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul>
@@ -1655,7 +2178,7 @@
         return (parts.length >= 2 ? parts[parts.length - 2] : w.name).toUpperCase();
       };
 
-      // Group sites that sit within ~2Â° of each other into one city panel
+      // Group sites that sit within ~2° of each other into one city panel
       const groups = [];
       sites.forEach(w => {
         const g = groups.find(g => Math.abs(g[0].lat - w.lat) < 2 && Math.abs(g[0].lon - w.lon) < 2);
@@ -1726,13 +2249,13 @@
           <p style="margin:0 0 1rem;color:var(--text-muted);font-size:0.9rem;">${esc(pr.summary)}</p>
           <div class="tui-diagram">
             <div class="mono" style="font-size:0.74rem;color:var(--text-muted);line-height:1.7;">
-              <div><span style="color:var(--text);">STACK:</span> ${esc((pr.skills || []).join(" Â· "))}</div>            </div>
+              <div><span style="color:var(--text);">STACK:</span> ${esc((pr.skills || []).join(" · "))}</div>            </div>
             ${getTuiDiagram(pr.id)}
           </div>
         </div>
         <div class="tui-footer">
           <span class="tui-hint">[enter] open full case study</span>
-          <button class="btn btn-sm btn-accent" onclick="openDrawer('${esc(pr.id)}')">open case study â†’</button>
+          <button class="btn btn-sm btn-accent" onclick="openDrawer('${esc(pr.id)}')">open case study →</button>
         </div>
       `;
     }
@@ -1743,7 +2266,7 @@
       document.getElementById("cli-input").value = "";
       if (!cmd) return;
       if (cmd === "whoami") {
-        toast("Peter Wu â€” Queen's BASc Mech & Matl '27 (Dean's List)");
+        toast("Peter Wu — Queen's BASc Mech & Matl '27 (Dean's List)");
       } else if (cmd === "ls" || cmd === "projects") {
         document.getElementById("projects-section").scrollIntoView({ behavior: "smooth" });
         toast(`Listed ${publicData.projects.filter(x => x.status === "Published").length} published builds`);
@@ -1775,11 +2298,11 @@
       if (!pr) return;
       document.getElementById("drawer-body").innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:0.85rem;margin-bottom:1.1rem;">
-          <span class="mono" style="font-size:0.75rem;color:var(--accent);">${esc(pr.code)} Â· ${esc(pr.period)}</span>
+          <span class="mono" style="font-size:0.75rem;color:var(--accent);">${esc(pr.code)} · ${esc(pr.period)}</span>
           <button class="btn btn-sm" id="drawer-close" onclick="closeDrawer()">esc / close</button>
         </div>
         <h2 style="margin:0 0 0.5rem;letter-spacing:-0.025em;">${esc(pr.title)}</h2>
-        <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:1rem;">${esc(pr.type)} // ${esc((pr.skills || []).join(" Â· "))}</div>
+        <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:1rem;">${esc(pr.type)} // ${esc((pr.skills || []).join(" · "))}</div>
         <p style="color:var(--text-muted);margin:0 0 1.2rem;">${esc(pr.summary)}</p>
         <div style="border-top:1px solid var(--border);padding-top:0.85rem;font-size:0.9rem;color:var(--text-muted);">
           ${formatMd(pr.details || "")}
@@ -1846,21 +2369,21 @@
             <div style="color:var(--text-muted);font-size:0.93rem;">${esc(p.education)}</div>
           </div>
           <div class="mono" style="font-size:0.78rem;text-align:right;color:var(--text-muted);">
-            <div>${esc(p.email)} Â· ${esc(p.phone)}</div>
+            <div>${esc(p.email)} · ${esc(p.phone)}</div>
             <div>${esc(p.location)}</div>
             <div><a href="${esc(p.linkedin)}" target="_blank">${esc(p.linkedin)}</a></div>
           </div>
         </div>
         <div class="mono" style="font-size:0.74rem;color:var(--accent);margin-bottom:0.35rem;">EDUCATION &amp; HONOURS</div>
         <p style="margin:0 0 1.15rem;font-size:0.9rem;">
-          <strong>${esc(p.education)}</strong> â€” ${esc(p.awards)} Â· ${esc(p.highschool)}
+          <strong>${esc(p.education)}</strong> — ${esc(p.awards)} · ${esc(p.highschool)}
         </p>
         <div class="mono" style="font-size:0.74rem;color:var(--accent);margin-bottom:0.55rem;">EXPERIENCE</div>
         ${publicData.experiences.map(e => `
           <div style="margin-bottom:0.85rem;">
             <div style="display:flex;justify-content:space-between;flex-wrap:wrap;">
-              <strong>${esc(e.role)} â€” ${esc(e.org)}</strong>
-              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">${esc(e.location)} Â· ${esc(e.period)}</span>
+              <strong>${esc(e.role)} — ${esc(e.org)}</strong>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">${esc(e.location)} · ${esc(e.period)}</span>
             </div>
             <ul style="margin:0.25rem 0 0;padding-left:1.1rem;font-size:0.86rem;color:var(--text-muted);">
               ${(e.bullets || []).map(b => `<li>${esc(b)}</li>`).join("")}
@@ -1870,7 +2393,7 @@
         <div class="mono" style="font-size:0.74rem;color:var(--accent);margin:1.2rem 0 0.5rem;">KEY PROJECTS</div>
         ${publicData.projects.filter(x => x.status === "Published").slice(0, 6).map(pr => `
           <div style="margin-bottom:0.45rem;font-size:0.88rem;">
-            <strong>${esc(pr.title)}</strong> <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">[${esc(pr.skills.join(", "))}]</span> â€” ${esc(pr.summary)}
+            <strong>${esc(pr.title)}</strong> <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">[${esc(pr.skills.join(", "))}]</span> — ${esc(pr.summary)}
           </div>
         `).join("")}
       `;
@@ -2060,7 +2583,7 @@
         <div style="border:1px solid var(--border);padding:0.65rem;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
           <div>
             <div style="font-weight:600;font-size:0.88rem;">${esc(pr.title)}</div>
-            <div class="mono" style="font-size:0.72rem;color:var(--text-muted);">${esc(pr.code)} Â· ${esc(pr.status)}</div>
+            <div class="mono" style="font-size:0.72rem;color:var(--text-muted);">${esc(pr.code)} · ${esc(pr.status)}</div>
           </div>
           <div style="display:flex;gap:0.3rem;">
             <button class="btn btn-sm" onclick="toggleProjectStatus('${esc(pr.id)}')">${pr.status === "Published" ? "Draft" : "Publish"}</button>
@@ -2208,12 +2731,12 @@
               <div class="kanban-card">
                 <strong style="font-size:0.86rem;">${esc(c.title)}</strong>
                 <div style="font-size:0.78rem;color:var(--text-muted);white-space:pre-line;">${esc(c.notes)}</div>
-                <div class="mono" style="font-size:0.68rem;color:var(--accent);">${esc((c.tags||[]).join(" Â· "))}</div>
+                <div class="mono" style="font-size:0.68rem;color:var(--accent);">${esc((c.tags||[]).join(" · "))}</div>
                 <div style="display:flex;gap:0.28rem;flex-wrap:wrap;margin-top:0.25rem;">
-                  ${STAGES.indexOf(stage) > 0 ? `<button class="btn btn-sm" onclick="movePlan('${esc(c.id)}',-1)">â†</button>` : ""}
-                  ${STAGES.indexOf(stage) < STAGES.length - 1 ? `<button class="btn btn-sm" onclick="movePlan('${esc(c.id)}',1)">â†’</button>` : ""}
+                  ${STAGES.indexOf(stage) > 0 ? `<button class="btn btn-sm" onclick="movePlan('${esc(c.id)}',-1)">←</button>` : ""}
+                  ${STAGES.indexOf(stage) < STAGES.length - 1 ? `<button class="btn btn-sm" onclick="movePlan('${esc(c.id)}',1)">→</button>` : ""}
                   <button class="btn btn-sm" onclick="promotePlan('${esc(c.id)}')">Promote</button>
-                  <button class="btn btn-sm btn-danger" onclick="deletePlan('${esc(c.id)}')">Ã—</button>
+                  <button class="btn btn-sm btn-danger" onclick="deletePlan('${esc(c.id)}')">×</button>
                 </div>
               </div>
             `).join("")}
@@ -2494,7 +3017,7 @@
       html += chatHistory.map(m => `
         <div class="chat-msg ${m.role}"><span class="who">${m.role === "user" ? "you" : "assistant"}</span>${chatText(m.text)}</div>
       `).join("");
-      if (chatBusy) html += `<div class="chat-msg model"><span class="who">assistant</span>thinkingâ€¦</div>`;
+      if (chatBusy) html += `<div class="chat-msg model"><span class="who">assistant</span>thinking…</div>`;
       if (chatError) {
         html += `<div class="chat-msg error">${esc(chatError.text)}</div>
           <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
@@ -2580,7 +3103,7 @@
         },
         {
           name: "save_project",
-          description: "Propose creating or editing a project. To edit, pass its id and only the fields that change. To create, omit id and give at least title, code, type, period, summary. Codes: EXP-xx for professional work, the course code (e.g. MECH-461) for school projects, PRJ-xx for personal projects. details supports '### Heading' lines, 'â€¢ ' bullets and **bold**. Peter approves or rejects the change.",
+          description: "Propose creating or editing a project. To edit, pass its id and only the fields that change. To create, omit id and give at least title, code, type, period, summary. Codes: EXP-xx for professional work, the course code (e.g. MECH-461) for school projects, PRJ-xx for personal projects. details supports '### Heading' lines, '• ' bullets and **bold**. Peter approves or rejects the change.",
           parameters: {
             type: "OBJECT",
             properties: {
@@ -2817,7 +3340,7 @@ How to work:
     }
 
     function finishPlan(title, before, after, commit) {
-      const show = v => Array.isArray(v) ? v.join(" Â· ") : String(v ?? "");
+      const show = v => Array.isArray(v) ? v.join(" · ") : String(v ?? "");
       const diffs = Object.keys(after)
         .filter(k => k !== "id" && JSON.stringify(before?.[k] ?? null) !== JSON.stringify(after[k] ?? null))
         .map(k => ({ field: k, old: before ? show(before[k]) : "", new: show(after[k]) }));
@@ -2881,17 +3404,17 @@ How to work:
       let html = "";
       if (!assistantView.length) {
         html += `<div class="chat-msg model"><span class="who">assistant</span>${sessionGeminiKey
-          ? "Tell me what to change: add a project, rewrite your bio, update an experience, publish a draftâ€¦"
+          ? "Tell me what to change: add a project, rewrite your bio, update an experience, publish a draft…"
           : "Paste your Gemini API key on the right to start. It stays in this tab only and is never saved."}</div>`;
       }
       html += assistantView.map(v => {
         if (v.kind === "user") return `<div class="chat-msg user"><span class="who">you</span>${esc(v.text)}</div>`;
         if (v.kind === "model") return `<div class="chat-msg model"><span class="who">assistant</span>${chatText(v.text)}</div>`;
-        if (v.kind === "info") return `<div class="chat-msg model mono" style="font-size:0.74rem;">â€º ${esc(v.text)}</div>`;
+        if (v.kind === "info") return `<div class="chat-msg model mono" style="font-size:0.74rem;">› ${esc(v.text)}</div>`;
         if (v.kind === "error") return `<div class="chat-msg error">${esc(v.text)}${v.retry ? ` <button class="btn btn-sm" type="button" onclick="retryAssistant()">Try again</button>` : ""}</div>`;
         if (v.kind === "proposal") return `
           <div class="proposal" data-proposal="${v.id}">
-            <div class="mono" style="font-size:0.72rem;color:var(--accent);">PROPOSED CHANGE${v.status !== "pending" ? ` Â· ${v.status.toUpperCase()}` : ""}</div>
+            <div class="mono" style="font-size:0.72rem;color:var(--accent);">PROPOSED CHANGE${v.status !== "pending" ? ` · ${v.status.toUpperCase()}` : ""}</div>
             <strong>${esc(v.title)}</strong>
             <div class="proposal-diff">
               ${v.diffs.map(d => `
@@ -2910,7 +3433,7 @@ How to work:
         return "";
       }).join("");
       if (assistantBusy && !assistantView.some(v => v.kind === "proposal" && v.status === "pending")) {
-        html += `<div class="chat-msg model"><span class="who">assistant</span>thinkingâ€¦</div>`;
+        html += `<div class="chat-msg model"><span class="who">assistant</span>thinking…</div>`;
       }
       log.innerHTML = html;
       log.scrollTop = log.scrollHeight;
@@ -2926,7 +3449,7 @@ How to work:
       }
     });
 
-    // TUI list: â†‘/â†“ move between builds and Enter opens the case study, only while focus is inside the list
+    // TUI list: ↑/↓ move between builds and Enter opens the case study, only while focus is inside the list
     document.getElementById("tui-list").addEventListener("keydown", e => {
       const items = [...document.querySelectorAll(".tui-item")];
       const i = items.indexOf(document.activeElement);
@@ -3112,5 +3635,11 @@ How to work:
     initChat();
     initHeroField();
   </script>
-</body>
-</html>
+<script>
+setTimeout(() => {
+  let captured = ""; window.downloadFile = (n, c) => { captured = c; };
+  exportPublicHtml();
+  const b64 = btoa(unescape(encodeURIComponent(captured)));
+  document.body.insertAdjacentHTML("beforeend", "<pre id=outb64>" + b64 + "</pre>");
+}, 1500);
+</script></body></html>
