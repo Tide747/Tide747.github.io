@@ -497,6 +497,51 @@
     .ledger-type { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); text-align: right; }
     .ledger-arrow { font-family: var(--mono); text-align: right; color: var(--text-dim); transition: transform 0.2s var(--ease), color 0.15s ease; }
 
+    .project-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.65rem;
+    }
+    .project-photo-item {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .project-photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .project-photo-remove {
+      position: absolute;
+      top: 0.35rem;
+      right: 0.35rem;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border-strong);
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      cursor: pointer;
+      line-height: 20px;
+    }
+    .project-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.65rem;
+      margin: 0 0 1.2rem;
+    }
+    .project-gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
     /* Two-column Experience + Route */
     .split-grid {
       display: grid;
@@ -1961,6 +2006,7 @@
       try { const s = localStorage.getItem(PRIV_KEY); return s ? JSON.parse(s) : clone(PRIVATE_SEED); }
       catch { return clone(PRIVATE_SEED); }
     })();
+    let projectPhotoDraft = [];
 
     // The GitHub token is held in memory for this session only and never saved or exported.
     let sessionGistToken = "";
@@ -2304,6 +2350,7 @@
         <h2 style="margin:0 0 0.5rem;letter-spacing:-0.025em;">${esc(pr.title)}</h2>
         <div class="mono" style="font-size:0.74rem;color:var(--text-muted);margin-bottom:1rem;">${esc(pr.type)} // ${esc((pr.skills || []).join(" · "))}</div>
         <p style="color:var(--text-muted);margin:0 0 1.2rem;">${esc(pr.summary)}</p>
+        ${(pr.images || []).length ? `<div class="project-gallery">${pr.images.map(src => `<img src="${esc(src)}" alt="${esc(pr.title)} project photo" loading="lazy">`).join("")}</div>` : ""}
         <div style="border-top:1px solid var(--border);padding-top:0.85rem;font-size:0.9rem;color:var(--text-muted);">
           ${formatMd(pr.details || "")}
         </div>
@@ -2635,7 +2682,8 @@
 
     function openProjectEditor(id) {
       const existing = id ? publicData.projects.find(x => x.id === id) : null;
-      const pr = existing || { id: "prj-" + Date.now(), code: "NEW", title: "", type: "Personal Project", period: "2026", status: "Draft", skills: [], summary: "", details: "" };
+      const pr = existing || { id: "prj-" + Date.now(), code: "NEW", title: "", type: "Personal Project", period: "2026", status: "Draft", skills: [], summary: "", details: "", images: [] };
+      projectPhotoDraft = (pr.images || []).slice();
       document.getElementById("modal-body").innerHTML = `
         <h3 style="margin-top:0;">${existing ? "Edit Project" : "New Project"}</h3>
         <div class="field"><label>Title</label><input class="input" id="pe-title" value="${esc(pr.title)}"></div>
@@ -2648,6 +2696,12 @@
         <div class="field"><label>Skills (comma-separated)</label><input class="input" id="pe-skills" value="${esc((pr.skills||[]).join(", "))}"></div>
         <div class="field"><label>Summary</label><textarea class="textarea" id="pe-summary" style="min-height:68px;">${esc(pr.summary)}</textarea></div>
         <div class="field"><label>Details (### headings &amp; **bold**)</label><textarea class="textarea" id="pe-details" style="min-height:140px;">${esc(pr.details)}</textarea></div>
+        <div class="field">
+          <label>Project Photos</label>
+          <input class="input" type="file" accept="image/*" multiple onchange="handleProjectPhotos(event)">
+          <div class="mono" style="font-size:0.68rem;color:var(--text-muted);margin-top:0.35rem;">Photos are resized and saved locally with this project.</div>
+          <div id="pe-photo-grid" class="project-photo-grid">${renderProjectPhotoDraft()}</div>
+        </div>
         <div style="display:flex;gap:0.5rem;justify-content:flex-end;">
           <button class="btn btn-sm" onclick="closeModal()">Cancel</button>
           <button class="btn btn-sm btn-primary" onclick="saveProjectEditor('${esc(pr.id)}', ${!!existing})">Save</button>
@@ -2666,16 +2720,96 @@
         period: document.getElementById("pe-period").value.trim(),
         skills: document.getElementById("pe-skills").value.split(",").map(s => s.trim()).filter(Boolean),
         summary: document.getElementById("pe-summary").value.trim(),
-        details: document.getElementById("pe-details").value
+        details: document.getElementById("pe-details").value,
+        images: projectPhotoDraft.slice()
       };
+      let previousObj = null;
       if (isEdit) {
         const idx = publicData.projects.findIndex(x => x.id === id);
-        if (idx >= 0) publicData.projects[idx] = obj;
+        if (idx >= 0) {
+          previousObj = publicData.projects[idx];
+          publicData.projects[idx] = obj;
+        }
       } else publicData.projects.unshift(obj);
-      savePublic();
+      try {
+        savePublic();
+      } catch {
+        if (isEdit && previousObj) {
+          const idx = publicData.projects.findIndex(x => x.id === id);
+          if (idx >= 0) publicData.projects[idx] = previousObj;
+        } else {
+          publicData.projects = publicData.projects.filter(x => x.id !== id);
+        }
+        toast("Could not save photos: browser storage is full");
+        return;
+      }
       closeModal();
       renderStudio();
       toast("Project saved");
+    }
+
+    function renderProjectPhotoDraft() {
+      return projectPhotoDraft.map((src, index) => `
+        <div class="project-photo-item">
+          <img src="${esc(src)}" alt="Project photo ${index + 1}">
+          <button type="button" class="project-photo-remove" onclick="removeProjectPhoto(${index})" aria-label="Remove photo ${index + 1}">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    function removeProjectPhoto(index) {
+      projectPhotoDraft.splice(index, 1);
+      const grid = document.getElementById("pe-photo-grid");
+      if (grid) grid.innerHTML = renderProjectPhotoDraft();
+    }
+
+    function compressProjectPhoto(file) {
+      return new Promise((resolve, reject) => {
+        if (!file.type.startsWith("image/")) {
+          reject(new Error("Only image files can be uploaded"));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Could not read image"));
+        reader.onload = () => {
+          const image = new Image();
+          image.onerror = () => reject(new Error("Invalid image"));
+          image.onload = () => {
+            const scale = Math.min(1, 1600 / Math.max(image.width, image.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.width * scale));
+            canvas.height = Math.max(1, Math.round(image.height * scale));
+            canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          image.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProjectPhotos(event) {
+      const files = Array.from(event.target.files || []).filter(file => file.type.startsWith("image/"));
+      if (!files.length) return;
+      const available = 12 - projectPhotoDraft.length;
+      if (available <= 0) {
+        toast("Maximum 12 photos per project");
+        event.target.value = "";
+        return;
+      }
+      let processed = 0;
+      for (const file of files.slice(0, available)) {
+        try {
+          projectPhotoDraft.push(await compressProjectPhoto(file));
+          processed++;
+        } catch (error) {
+          toast(error.message || "Could not add photo");
+        }
+      }
+      const grid = document.getElementById("pe-photo-grid");
+      if (grid) grid.innerHTML = renderProjectPhotoDraft();
+      if (processed) toast(`${processed} photo${processed === 1 ? "" : "s"} added`);
+      event.target.value = "";
     }
 
     function openExperienceEditor(id) {
