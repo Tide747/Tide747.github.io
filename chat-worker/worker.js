@@ -81,7 +81,12 @@ export default {
         })
       }
     );
-    if (!geminiRes.ok) return reply(502, { error: "The assistant is unavailable right now." });
+    if (!geminiRes.ok) {
+      // Visible only in your Cloudflare logs (npx wrangler tail), never sent to visitors.
+      const detail = await geminiRes.text().catch(() => "");
+      console.error(`Gemini ${geminiRes.status} for model ${env.GEMINI_MODEL}: ${detail.slice(0, 400)}`);
+      return reply(502, { error: "The assistant is unavailable right now." });
+    }
     const result = await geminiRes.json();
     const text = (result?.candidates?.[0]?.content?.parts || [])
       .filter(p => typeof p.text === "string" && !p.thought)
