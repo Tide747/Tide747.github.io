@@ -3,3 +3,5 @@ ai_studio_code(1).before-polish.html
 ai_studio_code(1).html
 *.before-polish.html
 
+
+chat-worker/.wrangler/
