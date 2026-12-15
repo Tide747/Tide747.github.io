@@ -880,7 +880,7 @@
         </div>
 
         <h1 class="hero-title" id="hero-headline">
-          Mechanical systems, built &amp; validated<span class="matrix-dot" style="--dot-duration: 1.05s; --dot-delay: 0s;">.</span><span class="cursor"></span>
+          Mechanical systems, built &amp; validated.<span class="cursor"></span>
         </h1>
         <p class="hero-sub" id="hero-bio">5th-year Mechanical &amp; Materials Engineering student at Queen's University (Smith School of Engineering). I build physical hardware, model thermal-fluid systems, and coordinate MEP design on $1B+ infrastructure.</p>
 
@@ -3477,6 +3477,7 @@ How to work:
     // Make punctuation dots in MatrixType headers blink independently.
     function matrixizeDots(root = document) {
       root.querySelectorAll("h1, h2, h3").forEach(heading => {
+        if (heading.matches("#hero-headline")) return;
         const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
         let dotIndex = 0;
         const textNodes = [];
