@@ -1,0 +1,13 @@
+name = "pw-portfolio-chat"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites allowed to call the chat (comma-separated). Add your custom domain here if you use one.
+ALLOWED_ORIGINS = "https://peterw8734.github.io"
+# The published page the chat reads its facts from (must be the exported index.html).
+SITE_URL = "https://peterw8734.github.io/"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# The API key is a secret, not a var. It's left blank for now. When you have it:
+#   npx wrangler secret put GEMINI_API_KEY
